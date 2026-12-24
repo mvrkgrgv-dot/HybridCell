@@ -22,7 +22,267 @@
 .terminal-lab .glass,.terminal-lab .tool-rail-main,.terminal-lab .tool-rail-environment{
  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;background-color:rgba(251,252,253,.955);
 }
-</style></head>
+</style><style id="hybridcell-mobile-polish">
+/* Phone UI only. Keep the desktop layout, application logic and 3D assets intact. */
+@media (max-width: 650px), (max-width: 1000px) and (max-height: 550px) and (hover: none) and (pointer: coarse) {
+  :root {
+    --header-height: calc(54px + env(safe-area-inset-top, 0px));
+    --gutter: 12px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  .immersive .header {
+    box-sizing: border-box;
+    padding: env(safe-area-inset-top, 0px) max(10px, env(safe-area-inset-right, 0px)) 0 max(10px, env(safe-area-inset-left, 0px));
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .immersive .header nav {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    gap: clamp(2px, 1.9vw, 14px);
+    justify-content: flex-start;
+  }
+  .immersive .header nav button {
+    min-height: 44px;
+    font-size: clamp(12px, 3.35vw, 15px);
+    padding-inline: clamp(4px, 1.5vw, 7px);
+    white-space: nowrap;
+  }
+  .immersive .header .header-workspace-tools {
+    position: static;
+    transform: none;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+  .immersive .header .header-workspace-tools .project-menu {
+    min-width: 48px;
+    min-height: 44px;
+    padding-inline: 5px;
+    font-size: 13px;
+  }
+  .immersive .tool-rail {
+    right: max(8px, env(safe-area-inset-right, 0px));
+    max-height: calc(100dvh - var(--header-height) - 24px);
+  }
+  .immersive .tool-rail button {
+    width: 52px;
+    min-height: 53px;
+    padding-inline: 2px;
+    gap: 4px;
+  }
+  .immersive .tool-rail button span {
+    display: block;
+    font-size: 10px;
+    line-height: 1.15;
+    overflow-wrap: normal;
+  }
+  .immersive .tool-rail button svg { width: 20px; height: 20px; }
+  .immersive .tool-rail-main { padding: 3px; gap: 2px; }
+  .immersive .tool-rail-environment { padding: 3px; }
+  .immersive .tool-rail-environment .environment-reading { font-size: 12px; }
+  .immersive .floating-panel, .immersive .floating-panel.wide {
+    box-sizing: border-box;
+    top: calc(var(--header-height) + 10px) !important;
+    right: max(76px, calc(env(safe-area-inset-right, 0px) + 70px));
+    width: min(440px, calc(100vw - 88px));
+    max-width: none;
+    max-height: calc(100dvh - var(--header-height) - 26px - env(safe-area-inset-bottom, 0px));
+    max-block-size: calc(100dvh - var(--header-height) - 26px - env(safe-area-inset-bottom, 0px));
+    border-radius: 20px;
+  }
+  .immersive .floating-panel .floating-title {
+    min-height: 55px;
+    padding: 6px 8px 6px 14px;
+    gap: 5px;
+    border-bottom: 1px solid var(--border);
+  }
+  .floating-title h2 { font-size: 16px; line-height: 1.25; min-width: 0; overflow-wrap: anywhere; }
+  .floating-title .icon-button { flex: 0 0 44px; width: 44px; min-height: 44px; height: 44px; }
+  .immersive .floating-panel .floating-content {
+    padding: 12px 14px 18px;
+    min-width: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .immersive #tool-menu.edge-panel,
+  .immersive #tool-charts.wide,
+  .immersive #tool-diagnostic,
+  .immersive .floating-panel.wide {
+    inset: calc(var(--header-height) + 8px) max(10px, env(safe-area-inset-right, 0px)) auto max(10px, env(safe-area-inset-left, 0px));
+    width: auto;
+    max-width: none;
+    height: auto;
+    max-height: calc(100dvh - var(--header-height) - 18px - env(safe-area-inset-bottom, 0px));
+    max-block-size: calc(100dvh - var(--header-height) - 18px - env(safe-area-inset-bottom, 0px));
+    z-index: 31;
+  }
+  .immersive #tool-diagnostic { top: calc(var(--header-height) + 8px) !important; }
+  .immersive #tool-menu.edge-panel { z-index: 35; }
+  .immersive .floating-panel .control { padding: 12px 10px 8px; }
+  .immersive .floating-panel .control label,
+  .immersive .floating-panel .toggle-row,
+  .immersive .floating-panel .select-label,
+  .immersive .floating-panel .number-control { font-size: 14px; line-height: 1.4; }
+  .immersive .floating-panel .hint,
+  .immersive .floating-panel .inline-note,
+  .immersive .floating-panel .chart-readout,
+  .immersive .floating-panel .chart-legend { font-size: 12px; line-height: 1.5; }
+  .immersive .floating-panel .segmented button,
+  .immersive .floating-panel .view-options button,
+  .immersive .floating-panel .parameter-tabs button,
+  .immersive .floating-panel .component-list button,
+  .immersive .floating-panel .quiet-button { min-height: 44px; font-size: 13px; white-space: normal; }
+  .immersive .floating-panel .weather-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .immersive .floating-panel .weather-options button { min-height: 64px; font-size: 12px; padding: 7px 4px; white-space: normal; }
+  .immersive .floating-panel .weather-options button svg { width: 22px; height: 22px; }
+  .immersive .floating-panel .diagnostic-sequence { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .immersive .floating-panel :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),select),
+  .immersive dialog :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),select),
+  .results-workspace :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),select) {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  .immersive :is(.floating-panel, dialog, .results-workspace) input[type=range] { min-height: 32px; }
+  .immersive .terminal-lab .terminal-transport { max-width: calc(100% - 24px); }
+  .terminal-lab .terminal-transport .primary-button { min-height: 44px; font-size: 12px; padding-inline: 10px; }
+  .terminal-transport .terminal-stages button { min-height: 44px; font-size: 12px; padding-inline: 9px; }
+  .immersive .terminal-lab .terminal-metrics { max-width: calc(100% - 24px); }
+  .immersive .terminal-lab .terminal-metrics .metric { min-width: 0; }
+  .immersive .terminal-lab .terminal-metrics .metric > span { font-size: 11px; line-height: 1.25; white-space: normal; }
+  .immersive .results-workspace {
+    padding-bottom: max(14px, env(safe-area-inset-bottom, 0px));
+    scrollbar-gutter: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .results-workspace .results-layout { padding-inline: max(10px, env(safe-area-inset-left, 0px)) max(10px, env(safe-area-inset-right, 0px)); }
+  .results-workspace .content-panel { padding: 16px 13px; }
+  .results-workspace .result-pages, .results-workspace .analysis-tabs { max-width: 100%; gap: 4px; }
+  .results-workspace .result-pages button, .results-workspace .analysis-tabs button { min-height: 44px; font-size: 13px; padding: 8px 10px; line-height: 1.25; white-space: normal; }
+  .fe .fe-chain .fe-chain-filters.result-pages { width: 100%; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .fe-chain .fe-chain-kpis { padding: 2px 11px; }
+  .fe-chain .fe-kpi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2px 4px; padding: 10px 0 8px; text-align: left; }
+  .fe-chain .fe-kpi-label { grid-column: 1/-1; color: var(--ink); font-size: 14px; font-weight: 600; padding-left: 4px; }
+  .fe-chain .fe-kpi dd { min-width: 0; margin: 0; }
+  .fe-chain .fe-kpi dd[data-tone] > .fe-formula-value { justify-content: flex-start; }
+  .fe-chain .fe-kpi .fe-formula-value > strong { font-size: clamp(16px, 4.65vw, 22px); letter-spacing: -.035em; }
+  .fe-chain .fe-kpi .fe-chain-annual { font-size: 11px; text-align: right; line-height: 1.25; }
+  .fe-chain .fe-chain-annual .fe-info { margin: 0 0 0 auto; justify-content: flex-end; font-size: clamp(12px, 3.45vw, 15px); min-height: 44px; padding-inline: 0; }
+  .fe .fe-info { min-height: 44px; }
+  .fe .fe-info svg { flex: 0 0 auto; }
+  .fe-overview .fe-kpi-label { font-size: 13px; }
+  .fe-overview .fe-kpi > dd { min-width:0; overflow-wrap: anywhere; }
+  .fe-overview .fe-kpi .fe-formula-value { flex-wrap: wrap; }
+  .fe .deployment-budget-button { font-size: 14px; min-height: 54px; }
+  .fe .deployment-budget-button > strong { font-size: 13px; white-space: normal; text-align: right; }
+  .fe .fe-actions { grid-template-rows: auto; gap: 8px; }
+  .immersive dialog.methods-dialog,
+  .immersive .deployment-budget-panel.methods-dialog,
+  .immersive .deployment-budget-panel.methods-dialog[data-wide],
+  .immersive .deployment-budget-panel.methods-dialog.yard-dialog,
+  dialog.fe-dialog {
+    box-sizing: border-box;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    max-height: min(94dvh, calc(100dvh - max(12px,env(safe-area-inset-top,0px))));
+    border-radius: 22px 22px 0 0;
+    padding-bottom: env(safe-area-inset-bottom,0px);
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .immersive .deployment-budget-head { padding: 13px 15px 10px; gap: 7px; }
+  .immersive .deployment-budget-head h2, .immersive .fe-dialog-head h2 { font-size: 19px; line-height: 1.25; }
+  .immersive .deployment-budget-head p { font-size: 13px; line-height: 1.4; }
+  .immersive .deployment-budget-head .icon-button { width: 44px; min-height: 44px; flex-shrink: 0; }
+  .immersive .deployment-budget-body { padding: 13px 14px max(18px,env(safe-area-inset-bottom,0px)); }
+  .immersive .deployment-budget-grid .number-control { min-height: 48px; font-size: 14px; }
+  .immersive .deployment-budget-grid .number-wrap { min-height: 44px; height: auto; }
+  .immersive .deployment-budget-grid .number-wrap small { font-size: 11px; }
+  .immersive .deployment-budget-nav.result-pages { display: flex; flex-wrap: wrap; gap: 3px; }
+  .immersive .deployment-budget-nav.result-pages button { min-height: 44px; padding-inline: 10px; font-size: 13px; }
+  .immersive .fe-dialog-head { padding: 10px 14px; }
+  .immersive .fe-dialog .fe-formula-body { padding: 14px 16px 22px; font-size: 14px; }
+  .immersive .deployment-context p, .immersive .deployment-context dd { font-size: 14px; }
+  .fe-table-scroll, .fe-chain-schedule, .comparison-table-wrap, .chart-data .comparison-table-wrap {
+    max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+  }
+  .fe-chain-schedule .fe-charge-table { min-width: 410px; font-size: 12px; }
+  .fe-chain-schedule .fe-charge-table :is(th,td) { padding: 8px 6px; }
+  .fe-charge-table { font-size: 13px; }
+  .chart-data summary, .fe-chain-years summary { min-height: 44px; font-size: 13px; }
+  .chart-legend, .chart-axis-caption, .chart-readout { font-size: 12px; }
+}
+@media (max-width: 359px) {
+  .immersive .header { padding-inline: 5px; gap: 2px; }
+  .immersive .header nav { gap: 2px; }
+  .immersive .header nav button { font-size: 12px; padding-inline: 4px; }
+  .immersive .header .header-workspace-tools .project-menu { min-width: 42px; font-size: 12px; }
+  .immersive .floating-panel { right: 68px; width: calc(100vw - 78px); }
+  .immersive .tool-rail button { width: 48px; }
+  .fe-chain .fe-kpi .fe-formula-value > strong { font-size: 16px; }
+  .fe-chain .fe-chain-annual .fe-info { font-size: 12px; }
+  .fe-chain .fe-kpi { gap: 2px; }
+  .immersive .deployment-budget-grid .number-control { flex-wrap: wrap; align-items: flex-start; }
+  .immersive .deployment-budget-grid .number-control > span:first-child { flex: 1 1 100%; }
+  .immersive .deployment-budget-grid .number-wrap { margin-left: auto; }
+}
+@media (max-width: 1000px) and (max-height: 550px) and (hover: none) and (pointer: coarse) {
+  .immersive .header nav { flex: 0 1 auto; }
+  .immersive .tool-rail { top: calc(var(--header-height) + 8px); transform: none; max-height:calc(100dvh - var(--header-height) - 16px); }
+  .immersive .tool-rail button { min-height: 44px; }
+  .immersive .tool-rail button span { font-size: 10px; }
+  .immersive .floating-panel, .immersive .floating-panel.wide { max-height: calc(100dvh - var(--header-height) - 16px); }
+  .immersive .deployment-budget-panel.methods-dialog, .immersive .deployment-budget-panel.methods-dialog[data-wide], .immersive dialog.methods-dialog, dialog.fe-dialog { max-width: min(620px,100%); max-height: 96dvh; }
+  .fe-chain .fe-kpi .fe-formula-value > strong { font-size: 22px; }
+}
+@media (max-width: 650px), (max-width: 1000px) and (max-height: 550px) and (hover: none) and (pointer: coarse) {
+  .immersive .header nav { order: 0; }
+  .immersive .header .header-workspace-tools { order: 1; }
+  .tab-terminal .terminal-lab :is(#terminal-weather,#terminal-conditions,#terminal-charts) {
+    background: var(--panel);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .immersive :is(#tool-weather,#tool-settings,#tool-assembly,#tool-diagnostic,#tool-menu) {
+    background: var(--panel);
+  }
+  .immersive .floating-panel .weather-options button { background: var(--panel-raised); }
+  .immersive .floating-panel .weather-options button:is(.active,.selected,[aria-pressed=true],[data-active=true]) {
+    background: var(--ui-selected);
+  }
+  .immersive .floating-panel button:focus-visible, .immersive dialog button:focus-visible,
+  .results-workspace button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+}
+@media (max-width: 359px) {
+  .fe-chain .fe-kpi { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 0 4px; padding: 8px 0; }
+  .fe-chain .fe-kpi-label { grid-column: 1; align-self: center; padding-left: 2px; font-size: 13px; overflow-wrap: normal; }
+  .fe-chain .fe-kpi dd[data-tone] { grid-column: 2; justify-self: end; }
+  .fe-chain .fe-kpi dd[data-tone] > .fe-formula-value { justify-content: flex-end; white-space: nowrap; padding-inline: 0; }
+  .fe-chain .fe-kpi .fe-chain-annual { grid-column: 1/-1; display: flex; align-items: center; justify-content: space-between; text-align: left; padding-left: 2px; }
+  .fe-chain .fe-kpi .fe-chain-annual .fe-info { white-space: nowrap; }
+}
+@media (max-width: 1000px) and (max-height: 550px) and (hover: none) and (pointer: coarse) {
+  .immersive .header :is(.site-wordmark,.brand) { display:none; }
+  .immersive .header nav { flex: 1 1 auto; }
+}
+@media (min-width: 651px) and (max-width: 1000px) and (max-height: 550px) and (hover: none) and (pointer: coarse) {
+  .fe-chain .fe-kpi { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 8px; gap: 0; }
+  .fe-chain .fe-kpi-label { padding-left: 0; }
+  .fe-chain .fe-kpi dd[data-tone] > .fe-formula-value { justify-content: center; white-space: nowrap; }
+  .fe-chain .fe-kpi .fe-chain-annual { text-align: center; }
+  .fe-chain .fe-chain-annual .fe-info { margin-inline: auto; justify-content: center; white-space: nowrap; }
+  .fe-chain .fe-kpi .fe-formula-value > strong { font-size: clamp(17px,2.4vw,22px); }
+  .fe-chain .fe-chain-annual .fe-info { font-size: clamp(12px,1.8vw,15px); }
+}
+
+</style>
+
+</head>
  <body>
   <div id="root">
    <div class="startup-screen">
